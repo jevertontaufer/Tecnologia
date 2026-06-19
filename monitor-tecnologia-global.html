@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitor de Tecnologia Global — Áreas, Mercados e Feiras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0A0B; --panel:#141416; --panel-2:#1C1C1F; --panel-3:#27272B;
+    --line:rgba(255,255,255,0.09); --line-2:rgba(255,255,255,0.16);
+    --text:#F2F2F3; --muted:#9A9AA0; --faint:#646469;
+    --hot:#E5252A; --grow:#F2F2F3; --emerg:#86868C;
+    --phosphor:#E5252A;
+    --radius:10px;
+    --display:'Space Grotesk',sans-serif; --mono:'IBM Plex Mono',monospace; --body:'Inter',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:4rem}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--faint)}
+  a{color:inherit}
+  ::selection{background:var(--hot);color:#fff}
+
+  header.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0E1219 0%,var(--ink) 100%);padding:1.5rem 0 1.25rem}
+  .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;flex-wrap:wrap}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.05;letter-spacing:-0.01em}
+  h1 .em{color:var(--phosphor)}
+  .clock-box{text-align:right;font-family:var(--mono);min-width:200px}
+  .clock-box .lbl{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--faint)}
+  #clock{font-size:1.05rem;color:var(--text);font-weight:500}
+  .clock-box .rev{font-size:11px;color:var(--muted);margin-top:0.45rem}
+
+  .pulse{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+  .pulse .cell{background:var(--ink);padding:1.1rem 1.25rem}
+  .pulse .k{font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--faint)}
+  .pulse .v{font-family:var(--display);font-size:1.7rem;font-weight:600;margin-top:0.25rem;line-height:1}
+  .pulse .v small{font-size:0.8rem;color:var(--muted);font-weight:400;font-family:var(--body)}
+  .pulse .note{font-size:11px;color:var(--muted);margin-top:0.35rem}
+  .pulse .v.teal{color:var(--grow)} .pulse .v.orange{color:var(--hot)}
+  .sec{padding-top:2.4rem}
+  .sec-head{display:flex;align-items:baseline;gap:0.75rem;margin-bottom:1.1rem;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--display);font-weight:600;font-size:1.35rem;letter-spacing:-0.01em}
+  .sec-head .count{font-family:var(--mono);font-size:12px;color:var(--phosphor)}
+  .sec-intro{color:var(--muted);font-size:0.9rem;max-width:75ch;margin:-0.4rem 0 1.2rem}
+
+  .legend{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:1.1rem}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%}
+  .dot.hot{background:var(--hot)} .dot.grow{background:var(--grow)} .dot.emerg{background:var(--emerg)}
+  .dot.cat-green{background:#3FB950} .dot.cat-yellow{background:#E3B341} .dot.cat-blue{background:#4C8DFF}
+
+  .inds{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0.7rem}
+  .ind{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0.8rem 0.9rem;cursor:pointer;transition:border-color .15s,transform .15s;font-family:var(--body);width:100%}
+  .ind:hover{border-color:var(--line-2);transform:translateY(-2px)}
+  .ind:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+  .ind-top{display:flex;align-items:center;gap:7px;margin-bottom:0.5rem}
+  .ind-dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .ind-dot.cat-green{background:#3FB950} .ind-dot.cat-yellow{background:#E3B341} .ind-dot.cat-blue{background:#4C8DFF}
+  .ind-name{font-family:var(--display);font-weight:600;font-size:0.92rem;line-height:1.15;color:var(--text)}
+  .ind-val{font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1;color:var(--text)}
+  .ind-lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:0.02em;color:var(--faint);margin-top:0.35rem;line-height:1.4}
+
+  .esc{display:flex;flex-direction:column;gap:0.5rem}
+  .esc-row{display:flex;align-items:center;gap:0.9rem;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0.7rem 0.95rem;text-decoration:none;transition:border-color .15s,transform .15s;flex-wrap:wrap}
+  .esc-row:hover{border-color:var(--line-2);transform:translateX(3px)}
+  .esc-row:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+  .esc-head{display:flex;align-items:center;gap:8px;min-width:250px;flex:0 0 auto}
+  .esc-name{font-family:var(--display);font-weight:600;font-size:0.95rem;color:var(--text)}
+  .esc-stat{font-family:var(--mono);font-size:10px;color:var(--faint)}
+  .esc-bar-wrap{flex:1;min-width:120px;height:10px;background:rgba(255,255,255,0.07);border-radius:6px;overflow:hidden}
+  .esc-bar{height:100%;border-radius:6px;width:0;transition:width .7s ease}
+  .esc-val{font-family:var(--mono);font-size:12px;color:var(--text);min-width:104px;text-align:right}
+  .esc-go{font-family:var(--mono);font-size:13px;color:var(--hot)}
+  .esc-axis{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:0.5rem}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0.9rem}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.05rem 1.1rem 1rem 1.35rem;overflow:hidden;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--line-2);transform:translateY(-2px)}
+  .card .stripe{position:absolute;left:0;top:0;bottom:0;width:4px}
+  .stripe.hot{background:var(--hot)} .stripe.grow{background:var(--grow)} .stripe.emerg{background:var(--emerg)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:0.6rem}
+  .card h3{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:-0.01em;line-height:1.2}
+  .tag{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint);white-space:nowrap;padding-top:3px}
+  .stat{font-family:var(--display);font-weight:600;font-size:1.9rem;line-height:1;margin-top:0.85rem}
+  .stat.hot{color:var(--hot)} .stat.grow{color:var(--grow)} .stat.emerg{color:var(--emerg)}
+  .stat-lbl{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:0.35rem;letter-spacing:0.02em}
+  .driver{font-size:0.86rem;color:var(--muted);margin-top:0.7rem}
+  .src{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:0.55rem}
+  .card-actions{margin-top:0.85rem;display:flex;gap:0.5rem;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:11px;letter-spacing:0.04em;text-transform:uppercase;background:transparent;border:1px solid var(--line-2);border-radius:6px;color:var(--text);padding:0.4rem 0.7rem;cursor:pointer;transition:all .15s;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+  .btn:hover{background:var(--panel-3);border-color:var(--line)}
+  .btn.primary{border-color:var(--phosphor);color:var(--phosphor)}
+  .btn.primary:hover{background:rgba(229,37,42,0.12)}
+  .card-news{margin-top:0.85rem;border-top:1px solid var(--line);padding-top:0.7rem}
+  .cn-head{font-family:var(--mono);font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--faint);margin-bottom:0.55rem;display:flex;align-items:center;gap:6px}
+  .cn-live{width:6px;height:6px;border-radius:50%;background:var(--hot);animation:ping 2s infinite;flex:none}
+  .cn-item{display:block;text-decoration:none;margin-bottom:0.6rem}
+  .cn-item:last-child{margin-bottom:0}
+  .cn-title{font-size:0.82rem;color:var(--text);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cn-item:hover .cn-title{color:var(--phosphor)}
+  .cn-meta{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:2px}
+  .cn-empty{font-size:0.8rem;color:var(--faint);line-height:1.4}
+  .cn-empty a{color:var(--phosphor)}
+
+  /* fairs two-column */
+  .fairs{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .fair-col{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0.4rem 0}
+  .fair-col h3{font-family:var(--display);font-size:1.05rem;font-weight:600;padding:0.9rem 1.1rem 0.5rem;display:flex;align-items:center;gap:8px}
+  .fair-col h3 .flag{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line-2);border-radius:4px;padding:2px 6px}
+  .fair{display:flex;gap:0.85rem;padding:0.7rem 1.1rem;border-top:1px solid var(--line);align-items:flex-start}
+  .fair .when{font-family:var(--mono);font-size:11px;color:var(--phosphor);min-width:74px;line-height:1.35;padding-top:1px}
+  .fair .body{flex:1;min-width:0}
+  .fair .nm{font-size:0.92rem;font-weight:500;color:var(--text);line-height:1.25}
+  .fair .meta{font-size:0.78rem;color:var(--muted);margin-top:2px}
+  .fair .meta .area{color:var(--faint)}
+  .pill{font-family:var(--mono);font-size:9.5px;letter-spacing:0.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap;margin-top:3px;display:inline-block}
+  .pill.up{background:rgba(255,255,255,0.10);color:#d2d2d6}
+  .pill.now{background:rgba(229,37,42,0.20);color:#ff7a7d}
+  .pill.past{background:var(--panel-3);color:var(--faint)}
+
+  /* feed + auto-refresh (mesmo padrão do monitor de conflitos) */
+  .feed-status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);margin-bottom:0.9rem}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--hot);animation:ping 2s infinite}
+  .live-dot.err{background:var(--hot);animation:none}
+  .live-dot.load{background:var(--muted);animation:ping 1s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(229,37,42,0.5)}70%{box-shadow:0 0 0 7px rgba(229,37,42,0)}100%{box-shadow:0 0 0 0 rgba(229,37,42,0)}}
+  .refresh-bar{display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0.7rem 0.95rem;margin-bottom:0.9rem}
+  .rb-group{display:flex;align-items:center;gap:0.5rem}
+  .rb-lbl{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
+  .rb-sel{background:var(--panel-2);border:1px solid var(--line-2);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:11px;padding:0.35rem 0.5rem;cursor:pointer}
+  #countdown{font-family:var(--mono);font-size:12px;color:var(--phosphor);min-width:42px;text-align:center}
+  .rb-spacer{flex:1}
+  #last-upd{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .btn.sm{padding:0.35rem 0.6rem}.btn.paused{border-color:var(--muted);color:var(--muted)}
+  .spark-wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0.85rem 1.05rem;margin-bottom:0.9rem}
+  .spark-meta{min-width:150px}
+  .spark-meta .sk{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint)}
+  .spark-meta .sv{font-family:var(--display);font-size:1.25rem;font-weight:600;margin-top:0.15rem;line-height:1;display:flex;align-items:baseline;gap:6px}
+  .spark-meta .trend{font-family:var(--mono);font-size:12px}
+  .trend.up{color:var(--hot)} .trend.down{color:var(--grow)} .trend.flat{color:var(--muted)}
+  .spark-svg{flex:1;min-width:180px;height:48px}
+  .spark-note{font-size:11px;color:var(--faint);width:100%;margin-top:-0.2rem}
+  #feed{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .article{background:var(--panel);padding:0.9rem 1.05rem;display:block;text-decoration:none;transition:background .15s}
+  .article:hover{background:var(--panel-2)}
+  .article .a-title{font-size:0.92rem;font-weight:500;color:var(--text);line-height:1.35}
+  .article:hover .a-title{color:var(--hot)}
+  .article .a-sum{font-size:0.84rem;color:var(--muted);line-height:1.45;margin-top:0.35rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .article .a-sum.loading{color:var(--faint);font-style:italic}
+  .article .a-meta{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:0.4rem}
+  .feed-empty{background:var(--panel);padding:1.4rem 1.1rem;font-size:0.88rem;color:var(--muted)}
+  .feed-empty a{color:var(--phosphor)}
+
+  footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1.6rem}
+  footer h4{font-family:var(--display);font-size:0.95rem;margin-bottom:0.5rem}
+  footer p{font-size:0.82rem;color:var(--muted);max-width:80ch;margin-bottom:0.7rem}
+  footer .srcs{font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.9}
+  .disclaimer{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--hot);border-radius:0 var(--radius) var(--radius) 0;padding:0.9rem 1.1rem;margin-bottom:1.4rem}
+  .disclaimer strong{color:var(--hot);font-weight:600}
+
+  @media (max-width:680px){ .fairs{grid-template-columns:1fr} .grid{grid-template-columns:1fr} .clock-box{text-align:left} }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <div class="eyebrow">Monitor de tecnologia · cenário global</div>
+      <h1>Tecnologia global e onde o setor está acelerando</h1>
+    </div>
+    <div class="clock-box">
+      <div class="lbl">Hora atual (local)</div>
+      <div id="clock">—</div>
+      <div class="rev">Revisão dos dados: 18 jun 2026</div>
+    </div>
+  </div>
+</header>
+
+<section class="pulse">
+  <div class="cell"><div class="k">Automação com IA</div><div class="v teal">US$ 169 bi <small>2026</small></div><div class="note">Mercado global · Grand View</div></div>
+  <div class="cell"><div class="k">IA industrial</div><div class="v orange">US$ 13,7 bi <small>2026</small></div><div class="note">Crescendo ~51% ao ano · TBRC</div></div>
+  <div class="cell"><div class="k">Robôs em operação</div><div class="v">4,28 mi</div><div class="note">Estoque global instalado · IFR</div></div>
+  <div class="cell"><div class="k">Novas instalações na Ásia</div><div class="v">70%</div><div class="note">Da implantação mundial · IFR</div></div>
+</section>
+
+<main class="wrap">
+
+  <section class="sec" id="feiras">
+    <div class="sec-head"><h2>Feiras de tecnologia</h2><span class="count" id="fair-count"></span></div>
+    <p class="sec-intro">Calendário de 2026 (e próximas edições já confirmadas). </p>
+    <div class="fairs">
+      <div class="fair-col"><h3>Mundo <span class="flag">global</span></h3><div id="fairs-world"></div></div>
+      <div class="fair-col"><h3>Brasil <span class="flag">br</span></h3><div id="fairs-brazil"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="areas">
+    <div class="sec-head"><h2>Áreas da tecnologia</h2><span class="count" id="area-count"></span></div>
+    <div class="legend">
+      <span><span class="dot cat-green"></span>Alta tração</span>
+      <span><span class="dot cat-yellow"></span>Em expansão</span>
+      <span><span class="dot cat-blue"></span>Emergente</span>
+    </div>
+    <p class="sec-intro">Escalada por ritmo de crescimento estimado (% ao ano). Quem sobe mais rápido fica no topo. Clique em uma área para abrir as notícias dela no Google News (Brasil).</p>
+    <div class="esc" id="area-grid"></div>
+    <div class="esc-axis" id="area-axis"></div>
+  </section>
+
+  <section class="sec" id="noticias">
+    <div class="sec-head"><h2>Notícias ao vivo</h2><span class="count" id="feed-topic"></span></div>
+    <div class="feed-status"><span class="live-dot load" id="live-dot"></span><span id="feed-state">Conectando ao fluxo de notícias…</span></div>
+    <div class="refresh-bar">
+      <div class="rb-group"><button class="btn primary sm" id="toggle-auto">⏸ Auto ligado</button></div>
+      <div class="rb-group"><span class="rb-lbl">Intervalo</span>
+        <select class="rb-sel" id="interval">
+          <option value="60">1 min</option><option value="180" selected>3 min</option>
+          <option value="300">5 min</option><option value="600">10 min</option>
+        </select></div>
+      <div class="rb-group"><span class="rb-lbl">Próxima</span><span id="countdown">—</span></div>
+      <span class="rb-spacer"></span>
+      <span id="last-upd">—</span>
+      <button class="btn sm" id="refresh-now">↻ Atualizar agora</button>
+    </div>
+    <div class="spark-wrap" id="spark-wrap" style="display:none">
+      <div class="spark-meta"><div class="sk">Atenção da mídia · 7 dias</div><div class="sv"><span id="spark-val">—</span><span class="trend flat" id="spark-trend"></span></div></div>
+      <svg class="spark-svg" id="spark-svg" viewBox="0 0 400 48" preserveAspectRatio="none" role="img" aria-label="Tendência de volume de cobertura noticiosa nos últimos 7 dias"></svg>
+      <div class="spark-note">Volume de cobertura noticiosa (GDELT), em % de toda a mídia global monitorada — um proxy de atenção do mercado.</div>
+    </div>
+    <div id="feed"></div>
+  </section>
+
+  <footer>
+    <div class="disclaimer">
+      <strong>Como ler estes dados.</strong> As notícias (cartões e feed) são filtradas para fontes do Brasil, em português, e atualizadas ao vivo no navegador. No feed, cada notícia traz o resumo publicado pelo próprio veículo: ao abrir o arquivo direto, ele é buscado por um relay público e pode demorar alguns segundos ou falhar em alguns itens; rodando o <code>tech-server.js</code> os resumos vêm prontos e completos. Os tamanhos de mercado são estimativas de consultorias e variam conforme a definição de cada setor — use como ordem de grandeza, não valor exato. Datas de feiras conferidas nas fontes oficiais em 18 jun 2026; confirme no site do evento antes de viajar.
+    </div>
+    <h4>Fontes consultadas</h4>
+    <p class="srcs">
+      Mercados: Grand View Research · The Business Research Company (TBRC) · Global Market Insights · MarketsandMarkets · Federação Internacional de Robótica (IFR). Feiras: sites oficiais e organizadores (CES, GSMA/MWC, Hannover Messe, Mesago/SPS, COMPUTEX, IFA, GITEX, ABIMAQ/Informa Markets, South Summit Brazil, Web Summit Rio, Febraban Tech, Futurecom, Gramado Summit) e agregadores (Showmetech, ACATE, Startups.com.br, CIMM).
+    </p>
+  </footer>
+
+</main>
+
+<script>
+/* ---------- relógio ---------- */
+function tick(){
+  const f=new Intl.DateTimeFormat('pt-BR',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  document.getElementById('clock').textContent=f.format(new Date());
+}
+tick();setInterval(tick,1000);
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ---------- áreas ---------- */
+const AREAS=[
+  {n:"Inteligência artificial",heat:"hot",stat:"US$ 169 bi",g:31,est:false,gq:"inteligência artificial",
+   q:'"inteligência artificial" OR "IA generativa"'},
+  {n:"Automação industrial",heat:"hot",stat:"US$ 13,7 bi",g:51,est:false,gq:"automação industrial",
+   q:'"automação industrial" OR "indústria 4.0"'},
+  {n:"Robótica & cobots",heat:"grow",stat:"4,28 mi robôs",g:7,est:false,gq:"robótica industrial",
+   q:'robótica OR cobots OR "robôs industriais"'},
+  {n:"Physical AI & humanoides",heat:"emerg",stat:"US$ 1,5 bi",g:47,est:false,gq:"robôs humanoides",
+   q:'"robôs humanoides" OR humanoide OR "robô humanoide"'},
+  {n:"Semicondutores & chips de IA",heat:"hot",stat:"Gargalo nº 1",g:30,est:true,gq:"semicondutores chips IA",
+   q:'semicondutores OR chips OR Nvidia'},
+  {n:"Nuvem & data centers",heat:"hot",stat:"Boom de capex",g:22,est:true,gq:"data center nuvem",
+   q:'"data center" OR "data centers" OR "computação em nuvem"'},
+  {n:"Cibersegurança",heat:"grow",stat:"US$ 6,3 bi",g:25,est:true,gq:"cibersegurança",
+   q:'cibersegurança OR "ataque hacker" OR ransomware'},
+];
+const CAT={hot:"cat-green",grow:"cat-yellow",emerg:"cat-blue"};
+const CATCOLOR={hot:"#3FB950",grow:"#E3B341",emerg:"#4C8DFF"};
+const ag=document.getElementById('area-grid');
+const ranked=[...AREAS].sort((a,b)=>b.g-a.g);
+const maxG=Math.max(...ranked.map(a=>a.g));
+ranked.forEach(a=>{
+  const gn=(a.est?'~':'')+a.g+'%/ano'+(a.est?' (est.)':'');
+  const url='https://news.google.com/search?q='+encodeURIComponent(a.gq)+'&hl=pt-BR&gl=BR&ceid=BR:pt-419';
+  const el=document.createElement('a');el.className='esc-row';el.href=url;el.target='_blank';el.rel='noopener';
+  el.title='Abrir notícias de '+a.n+' no Google News (Brasil)';
+  el.innerHTML='<div class="esc-head"><span class="dot '+CAT[a.heat]+'"></span><span class="esc-name">'+esc(a.n)+'</span><span class="esc-stat">'+esc(a.stat)+'</span></div>'+
+    '<div class="esc-bar-wrap"><div class="esc-bar" data-w="'+Math.round(a.g/maxG*100)+'" style="background:'+CATCOLOR[a.heat]+'"></div></div>'+
+    '<span class="esc-val">'+esc(gn)+'</span><span class="esc-go">↗</span>';
+  ag.appendChild(el);
+});
+requestAnimationFrame(()=>ag.querySelectorAll('.esc-bar').forEach(b=>{b.style.width=b.dataset.w+'%';}));
+document.getElementById('area-count').textContent='7 áreas · ritmo de crescimento';
+document.getElementById('area-axis').textContent='Crescimento anual: barras grandes = setor subindo mais rápido. (~) = estimativa. Fontes: Grand View, TBRC, MarketsandMarkets, Global Market Insights.';
+
+/* ---------- feiras ---------- */
+const FAIRS_WORLD=[
+  {nm:"CES",disp:"6–9 jan",s:"2026-01-06",e:"2026-01-09",loc:"Las Vegas, EUA",area:"Eletrônicos de consumo & IA"},
+  {nm:"MWC Barcelona",disp:"2–5 mar",s:"2026-03-02",e:"2026-03-05",loc:"Barcelona, Espanha",area:"Móvel, 5G/6G, IA"},
+  {nm:"GDC",disp:"9–13 mar",s:"2026-03-09",e:"2026-03-13",loc:"San Francisco, EUA",area:"Games & desenvolvimento"},
+  {nm:"Canton Fair (1ª fase)",disp:"a partir de 15 abr",s:"2026-04-15",e:"2026-04-19",loc:"Guangzhou, China",area:"Multissetorial & eletrônica"},
+  {nm:"Hannover Messe",disp:"20–24 abr",s:"2026-04-20",e:"2026-04-24",loc:"Hannover, Alemanha",area:"Automação industrial"},
+  {nm:"Google I/O",disp:"19–20 mai",s:"2026-05-19",e:"2026-05-20",loc:"Mountain View, EUA",area:"IA & desenvolvimento"},
+  {nm:"COMPUTEX",disp:"2–5 jun",s:"2026-06-02",e:"2026-06-05",loc:"Taipei, Taiwan",area:"Hardware, chips, IA"},
+  {nm:"IFA Berlin",disp:"4–8 set",s:"2026-09-04",e:"2026-09-08",loc:"Berlim, Alemanha",area:"Eletrônicos de consumo"},
+  {nm:"TechCrunch Disrupt",disp:"set",s:"2026-09-15",e:"2026-09-17",loc:"San Francisco, EUA",area:"Startups & venture capital"},
+  {nm:"Canton Fair (2ª fase)",disp:"a partir de 15 out",s:"2026-10-15",e:"2026-10-19",loc:"Guangzhou, China",area:"Multissetorial & eletrônica"},
+  {nm:"SPS – Smart Production Solutions",disp:"24–26 nov",s:"2026-11-24",e:"2026-11-26",loc:"Nuremberg, Alemanha",area:"Automação inteligente"},
+  {nm:"Slush",disp:"fim de nov",s:"2026-11-30",e:"2026-12-01",loc:"Helsinque, Finlândia",area:"Startups & deep tech"},
+  {nm:"GITEX Global",disp:"7–11 dez",s:"2026-12-07",e:"2026-12-11",loc:"Dubai, EAU",area:"IA, cibersegurança, startups"},
+];
+const FAIRS_BR=[
+  {nm:"South Summit Brazil",disp:"25–27 mar",s:"2026-03-25",e:"2026-03-27",loc:"Porto Alegre, RS",area:"Startups & venture capital"},
+  {nm:"Smart City Expo Curitiba",disp:"25–27 mar",s:"2026-03-25",e:"2026-03-27",loc:"Curitiba, PR",area:"Cidades inteligentes"},
+  {nm:"Digital Tech Show / AI Innovation Show",disp:"5–6 mai",s:"2026-05-05",e:"2026-05-06",loc:"São Paulo, SP",area:"IA & TI corporativa"},
+  {nm:"FEIMEC",disp:"5–9 mai",s:"2026-05-05",e:"2026-05-09",loc:"São Paulo, SP",area:"Máquinas & automação (bienal · próx. 2028)"},
+  {nm:"Gramado Summit",disp:"6–8 mai",s:"2026-05-06",e:"2026-05-08",loc:"Gramado, RS",area:"Inovação & empreendedorismo"},
+  {nm:"AI Festival (StartSe)",disp:"13–14 mai",s:"2026-05-13",e:"2026-05-14",loc:"São Paulo, SP",area:"IA para negócios"},
+  {nm:"Web Summit Rio",disp:"8–11 jun",s:"2026-06-08",e:"2026-06-11",loc:"Rio de Janeiro, RJ",area:"Tecnologia & IA (próx. ed. jun/2027)"},
+  {nm:"Fispal Tecnologia",disp:"16–19 jun",s:"2026-06-16",e:"2026-06-19",loc:"São Paulo, SP",area:"Automação de alimentos & bebidas"},
+  {nm:"Febraban Tech",disp:"24–26 ago",s:"2026-08-24",e:"2026-08-26",loc:"São Paulo, SP",area:"Tecnologia financeira"},
+  {nm:"Futurecom",disp:"6–8 out",s:"2026-10-06",e:"2026-10-08",loc:"São Paulo, SP",area:"Conectividade, IA, infra digital"},
+  {nm:"Big Data & AI Brazil Experience",disp:"22 nov",s:"2026-11-22",e:"2026-11-22",loc:"São Paulo, SP",area:"Big data & IA"},
+  {nm:"EXPOMAFE",disp:"4–8 mai 2027",s:"2027-05-04",e:"2027-05-08",loc:"São Paulo, SP",area:"Máquinas-ferramenta & automação"},
+];
+
+function fairStatus(s,e){
+  const now=new Date();now.setHours(0,0,0,0);
+  const start=new Date(s+'T00:00:00'),end=new Date((e||s)+'T23:59:59');
+  if(now>end)return{k:'past',t:'edição encerrada'};
+  if(now>=start&&now<=end)return{k:'now',t:'acontecendo agora'};
+  const days=Math.ceil((start-now)/86400000);
+  return{k:'up',t:days===0?'começa hoje':('em '+days+(days===1?' dia':' dias'))};
+}
+function yr(s){return s.slice(0,4)!=='2026'?(' '+s.slice(0,4)):'';}
+function renderFairs(list,el){
+  const enriched=list.map(f=>({...f,st:fairStatus(f.s,f.e)}));
+  enriched.sort((a,b)=>{
+    const au=a.st.k!=='past',bu=b.st.k!=='past';
+    if(au!==bu)return au?-1:1;
+    return au?(a.s<b.s?-1:1):(a.s>b.s?-1:1);
+  });
+  el.innerHTML='';
+  enriched.forEach(f=>{
+    const row=document.createElement('div');row.className='fair';
+    const dispYr=(f.disp.match(/20\d\d/))?'':yr(f.s);
+    row.innerHTML=
+      '<div class="when">'+esc(f.disp)+esc(dispYr)+'</div>'+
+      '<div class="body"><div class="nm">'+esc(f.nm)+'</div>'+
+        '<div class="meta">'+esc(f.loc)+' · <span class="area">'+esc(f.area)+'</span></div>'+
+        '<span class="pill '+f.st.k+'">'+esc(f.st.t)+'</span></div>';
+    el.appendChild(row);
+  });
+}
+renderFairs(FAIRS_WORLD,document.getElementById('fairs-world'));
+renderFairs(FAIRS_BR,document.getElementById('fairs-brazil'));
+document.getElementById('fair-count').textContent=(FAIRS_WORLD.length+FAIRS_BR.length)+' eventos · mundo + Brasil';
+
+/* ---------- feed ao vivo + auto-refresh ---------- */
+/* BACKEND_URL: deixe '' para usar o mesmo domínio que serve a página (rode o
+   tech-server.js). Os resumos vêm desse backend. Sem backend, a página mostra
+   manchetes em pt-BR (sem resumo). Você também pode apontar para a URL pública
+   do seu backend, ex.: 'https://meu-monitor.onrender.com' */
+const BACKEND_URL='';
+const PT=' sourcecountry:brazil';   /* filtro de notícias do Brasil (pt-BR) no GDELT */
+
+const feed=document.getElementById('feed'),dot=document.getElementById('live-dot'),state=document.getElementById('feed-state');
+const topicLbl=document.getElementById('feed-topic'),sparkWrap=document.getElementById('spark-wrap'),sparkSvg=document.getElementById('spark-svg');
+const sparkVal=document.getElementById('spark-val'),sparkTrend=document.getElementById('spark-trend'),countdownEl=document.getElementById('countdown');
+const lastUpdEl=document.getElementById('last-upd'),toggleBtn=document.getElementById('toggle-auto'),intervalSel=document.getElementById('interval'),refreshBtn=document.getElementById('refresh-now');
+let curQuery='"inteligência artificial" OR robótica OR semicondutores OR "automação industrial" OR tecnologia',curLabel='panorama tech';
+let autoOn=true,intervalSec=parseInt(intervalSel.value,10),remaining=intervalSec;
+
+function relTime(s){
+  if(!s)return'';
+  const dt=new Date(Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(9,11),+s.slice(11,13)));
+  const diff=Math.round((Date.now()-dt)/60000);if(isNaN(diff))return'';
+  if(diff<60)return diff+' min';if(diff<1440)return Math.round(diff/60)+' h';return Math.round(diff/1440)+' d';
+}
+function renderSpark(points){
+  if(!points||points.length<2){sparkWrap.style.display='none';return;}
+  const vals=points.map(p=>p.value),max=Math.max(...vals),min=Math.min(...vals),span=(max-min)||1,n=points.length,W=400,H=48,pad=3;
+  const coords=points.map((p,i)=>((i/(n-1))*W).toFixed(1)+','+(H-pad-((p.value-min)/span)*(H-2*pad)).toFixed(1));
+  const last=vals[n-1],prev=vals.length>=24?vals[n-24]:vals[0],chg=prev>0?((last-prev)/prev)*100:0;
+  let cls='flat',arrow='→';if(chg>8){cls='up';arrow='▲';}else if(chg<-8){cls='down';arrow='▼';}
+  const stroke=cls==='up'?'#E5252A':cls==='down'?'#F2F2F3':'#9A9AA0';
+  sparkSvg.innerHTML='<polygon points="0,'+H+' '+coords.join(' ')+' '+W+','+H+'" fill="'+stroke+'" opacity="0.10"></polygon>'+
+    '<polyline points="'+coords.join(' ')+'" fill="none" stroke="'+stroke+'" stroke-width="1.6" vector-effect="non-scaling-stroke"></polyline>';
+  sparkVal.textContent=last.toFixed(3)+'%';sparkTrend.className='trend '+cls;sparkTrend.textContent=arrow+' '+(chg>=0?'+':'')+chg.toFixed(0)+'% / 24h';
+  sparkWrap.style.display='flex';
+}
+async function fetchTimeline(query){
+  const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent('('+query+')'+PT)+'&mode=timelinevol&format=json&timespan=7d';
+  try{const c=new AbortController();const t=setTimeout(()=>c.abort(),9000);const r=await fetch(url,{signal:c.signal});clearTimeout(t);
+    if(!r.ok)throw 0;const d=await r.json();renderSpark((d.timeline&&d.timeline[0]&&d.timeline[0].data)||[]);}catch(e){sparkWrap.style.display='none';}
+}
+
+/* feed grande: resumos pelo backend, com queda para manchetes pt-BR */
+function renderArticles(arts,mode){
+  feed.innerHTML='';
+  arts.forEach((a,i)=>{
+    const el=document.createElement('a');el.className='article';el.id='art-'+i;el.href=a.url;el.target='_blank';el.rel='noopener';
+    let sum='';
+    if(mode==='full'&&a.summary){sum='<div class="a-sum">'+esc(a.summary)+'</div>';}
+    else if(mode==='enrich'&&i<7){sum='<div class="a-sum loading">resumindo…</div>';}
+    el.innerHTML='<div class="a-title">'+esc(a.title)+'</div>'+sum+'<div class="a-meta">'+esc(a.domain||'')+' · '+relTime(a.seendate)+'</div>';
+    feed.appendChild(el);
+  });
+}
+/* resumo na própria página: lê a descrição da matéria por um relay público (sem backend) */
+const PROXIES=['https://api.allorigins.win/raw?url=','https://corsproxy.io/?url='];
+const ENTMAP={'&aacute;':'á','&agrave;':'à','&acirc;':'â','&atilde;':'ã','&eacute;':'é','&ecirc;':'ê','&iacute;':'í','&oacute;':'ó','&ocirc;':'ô','&otilde;':'õ','&uacute;':'ú','&ccedil;':'ç','&ndash;':'–','&mdash;':'—','&rsquo;':"'","&ldquo;":'\u201C','&rdquo;':'\u201D'};
+function decEnt(s){return s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;/g,"'").replace(/&#x27;/gi,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(parseInt(d,10))).replace(/&[a-z]+;/gi,m=>ENTMAP[m]||m);}
+function meta(html,attr,val){
+  const r1=new RegExp('<meta[^>]+'+attr+'=["\']'+val+'["\'][^>]+content=["\']([^"\']*)["\']','i');
+  const r2=new RegExp('<meta[^>]+content=["\']([^"\']*)["\'][^>]+'+attr+'=["\']'+val+'["\']','i');
+  const m=html.match(r1)||html.match(r2);return m?decEnt(m[1]).trim():'';
+}
+function extractSum(html){
+  let s=meta(html,'property','og:description')||meta(html,'name','description')||meta(html,'name','twitter:description');
+  if(!s)return'';s=s.replace(/\s+/g,' ').trim();
+  if(s.length>240)s=s.slice(0,237).replace(/\s+\S*$/,'')+'…';return s;
+}
+async function fetchSummary(url){
+  for(const p of PROXIES){
+    try{const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);
+      const r=await fetch(p+encodeURIComponent(url),{signal:c.signal});clearTimeout(t);
+      if(!r.ok)continue;const html=await r.text();const s=extractSum(html);if(s)return s;
+    }catch(e){}
+  }
+  return '';
+}
+async function enrichSummaries(arts){
+  for(let i=0;i<arts.length;i++){
+    const box=document.querySelector('#art-'+i+' .a-sum');if(!box)continue;
+    const s=await fetchSummary(arts[i].url);
+    if(s){box.classList.remove('loading');box.textContent=s;}else{box.remove();}
+    await new Promise(r=>setTimeout(r,180));
+  }
+}
+async function tryBackend(query){
+  const base=(BACKEND_URL||'').replace(/\/$/,'');
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),14000);
+  const r=await fetch(base+'/news?q='+encodeURIComponent(query),{signal:c.signal});clearTimeout(t);
+  if(!r.ok)throw 0;const d=await r.json();
+  const arts=(d.articles||[]).filter(a=>a.title&&a.url);if(!arts.length)throw 0;return arts;
+}
+async function gdeltList(fullQuery){
+  const url='https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent(fullQuery)+'&mode=artlist&format=json&maxrecords=18&sort=datedesc&timespan=7d';
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),9000);const r=await fetch(url,{signal:c.signal});clearTimeout(t);
+  if(!r.ok)throw 0;const d=await r.json();return (d.articles||[]).filter(a=>a.title&&a.url);
+}
+/* tenta Brasil; se vazio, amplia para português; lança erro só em falha de conexão */
+async function fetchHeadlinesPT(query){
+  let arts=await gdeltList('('+query+') sourcecountry:brazil');
+  if(!arts.length) arts=await gdeltList('('+query+') sourcelang:portuguese');
+  return arts;
+}
+async function loadFeed(query,label){
+  curQuery=query;curLabel=label;dot.className='live-dot load';state.textContent='Buscando notícias…';
+  topicLbl.textContent=label?('· '+label):'· panorama tech';
+  fetchTimeline(query);
+  let fast=false;
+  try{
+    const arts=await tryBackend(query);
+    dot.className='live-dot';state.textContent='Ao vivo · resumos em pt-BR · '+arts.length+' notícias';
+    renderArticles(arts,'full');
+  }catch(e){
+    let arts=null;
+    try{ arts=await fetchHeadlinesPT(query); }
+    catch(e2){
+      const fb='https://news.google.com/search?q='+encodeURIComponent(query)+'&hl=pt-BR&gl=BR';
+      dot.className='live-dot err';state.textContent='Sem conexão — tentando de novo em instantes';
+      feed.innerHTML='<div class="feed-empty">Não foi possível conectar agora (comum ao abrir o arquivo direto, sem servidor). A atualização automática segue tentando. Enquanto isso: <a target="_blank" rel="noopener" href="'+fb+'">abrir no Google News ↗</a>.</div>';
+      fast=true;
+    }
+    if(arts){
+      if(arts.length){
+        dot.className='live-dot';state.textContent='Ao vivo (pt-BR) · '+arts.length+' notícias · buscando resumos…';
+        renderArticles(arts,'enrich');
+        enrichSummaries(arts.slice(0,7)).then(()=>{state.textContent='Ao vivo (pt-BR) · com resumo · '+arts.length+' notícias';});
+      }else{
+        const fb='https://news.google.com/search?q='+encodeURIComponent(query)+'&hl=pt-BR&gl=BR';
+        dot.className='live-dot';state.textContent='Sem notícias em pt-BR sobre este tema (últimos 7 dias)';
+        feed.innerHTML='<div class="feed-empty">Nenhuma notícia em português sobre este tema nos últimos 7 dias. Tente outra área, ou veja em <a target="_blank" rel="noopener" href="'+fb+'">Google News ↗</a>.</div>';
+      }
+    }
+  }
+  lastUpdEl.textContent='Atualizado '+new Date().toLocaleTimeString('pt-BR');
+  remaining=fast?20:intervalSec;
+}
+function fmtCd(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+setInterval(()=>{if(!autoOn){countdownEl.textContent='pausado';return;}remaining--;if(remaining<=0){loadFeed(curQuery,curLabel);return;}countdownEl.textContent=fmtCd(remaining);},1000);
+toggleBtn.addEventListener('click',()=>{autoOn=!autoOn;toggleBtn.textContent=autoOn?'⏸ Auto ligado':'▶ Auto pausado';toggleBtn.classList.toggle('paused',!autoOn);toggleBtn.classList.toggle('primary',autoOn);if(autoOn)remaining=intervalSec;});
+intervalSel.addEventListener('change',()=>{intervalSec=parseInt(intervalSel.value,10);remaining=intervalSec;});
+refreshBtn.addEventListener('click',()=>{loadFeed(curQuery,curLabel);});
+loadFeed(curQuery,'panorama tech');
+</script>
+</body>
+</html>
